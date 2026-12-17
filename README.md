@@ -124,4 +124,7 @@ FinOpsFlowProject/
 * Project progress and deliverables will be updated as each phase is completed.
 
 
+## My Progress Log (`nithin-work`)
+Started working on the `nithin-work` branch to keep my daily changes separate from `main` while learning how cloud cost notebooks and project files are structured.
+
 
