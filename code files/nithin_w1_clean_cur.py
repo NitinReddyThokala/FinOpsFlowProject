@@ -17,3 +17,15 @@ date_cols = [
 for col in date_cols:
     df[col] = pd.to_datetime(df[col], utc=True, errors="coerce")
     print(f"{col} -> dtype: {df[col].dtype} | nulls after parse: {df[col].isna().sum()}")
+
+# --- Dec 18: Data types & missing values validation ---
+print("\n--- Column Data Types ---")
+print(df.dtypes)
+
+print("\n--- Missing Values (Top Columns with Nulls) ---")
+null_counts = df.isna().sum()
+null_cols = null_counts[null_counts > 0].sort_values(ascending=False)
+if null_cols.empty:
+  print("No missing values found in any column.")
+else:
+  print(null_cols)
