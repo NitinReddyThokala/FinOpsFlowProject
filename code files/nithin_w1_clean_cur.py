@@ -29,3 +29,17 @@ if null_cols.empty:
   print("No missing values found in any column.")
 else:
   print(null_cols)
+
+# --- Dec 19: Investigate 3,000-row null cluster & cost sanity check ---
+print("\n--- LineItemType Distribution (All Rows) ---")
+print(df["lineItem/LineItemType"].value_counts(dropna=False))
+
+missing_product_mask = df["lineItem/ProductCode"].isna()
+print("\n--- Rows with Missing ProductCode ---")
+print("Count:", missing_product_mask.sum())
+print(df.loc[missing_product_mask, "lineItem/LineItemType"].value_counts(dropna=False))
+
+print("\n--- UnblendedCost Summary (All Rows) ---")
+print(df["lineItem/UnblendedCost"].describe())
+print("Negative cost rows:", (df["lineItem/UnblendedCost"] < 0).sum())
+print("Zero cost rows:", (df["lineItem/UnblendedCost"] == 0).sum())
