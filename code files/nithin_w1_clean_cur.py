@@ -43,3 +43,11 @@ print("\n--- UnblendedCost Summary (All Rows) ---")
 print(df["lineItem/UnblendedCost"].describe())
 print("Negative cost rows:", (df["lineItem/UnblendedCost"] < 0).sum())
 print("Zero cost rows:", (df["lineItem/UnblendedCost"] == 0).sum())
+
+# --- Dec 20: Full LineItemType breakdown on missing ProductCode rows ---
+missing_product_df = df[df["lineItem/ProductCode"].isna()]
+print("\n--- Missing ProductCode: All LineItemType Counts ---")
+print(missing_product_df["lineItem/LineItemType"].value_counts(dropna=False))
+
+print("\n--- Missing ProductCode: ResourceId & UsageType Non-Null Counts ---")
+print(missing_product_df[["lineItem/ResourceId", "lineItem/UsageType"]].notna().sum())
