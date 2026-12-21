@@ -1,0 +1,11 @@
+Metric,Value
+Total Records,100000.0
+Total Unique Resources,685.0
+Total AWS Services,10.0
+Total AWS Accounts,20.0
+Total Resource Cost,712652.56
+Average Resource Cost,1040.37
+Maximum Resource Cost,5413.82
+Minimum Resource Cost,1.26
+Zero-Cost Resources,0.0
+Top 10 Resources Cost,50790.91
