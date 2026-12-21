@@ -51,3 +51,13 @@ print(missing_product_df["lineItem/LineItemType"].value_counts(dropna=False))
 
 print("\n--- Missing ProductCode: ResourceId & UsageType Non-Null Counts ---")
 print(missing_product_df[["lineItem/ResourceId", "lineItem/UsageType"]].notna().sum())
+
+# --- Dec 21: Cost contribution of rows with missing ProductCode ---
+missing_cost = missing_product_df["lineItem/UnblendedCost"].sum()
+total_cost = df["lineItem/UnblendedCost"].sum()
+missing_share = (missing_cost / total_cost) * 100 if total_cost else 0
+
+print("\n--- Missing ProductCode Cost Impact ---")
+print(f"Missing ProductCode sum: {missing_cost:.2f}")
+print(f"Total UnblendedCost sum: {total_cost:.2f}")
+print(f"Share of total cost: {missing_share:.2f}%")
