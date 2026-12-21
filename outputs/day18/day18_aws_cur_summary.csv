@@ -1,0 +1,12 @@
+Metric,Value
+Total Records,100000
+Total AWS Services,10
+Total Usage Accounts,20
+Total AWS Regions,4
+Total Unblended Cost,712092.35934205
+Zero-Cost Records,0
+Negative-Cost Records,1935
+High-Cost Outliers,18410
+Highest-Cost Service,AmazonEBS
+Highest-Cost Account,100000000018.0
+Highest-Cost Region,ap-south-1
