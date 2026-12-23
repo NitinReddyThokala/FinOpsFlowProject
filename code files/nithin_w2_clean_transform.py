@@ -30,3 +30,39 @@ print(f"Difference (check = 0):  {df['lineItem/UnblendedCost'].sum() - (usage_df
 
 print("\n--- Non-Usage Breakdown by LineItemType ---")
 print(non_usage_df.groupby("lineItem/LineItemType")["lineItem/UnblendedCost"].agg(["count", "sum"]))
+def summarize_cost_concentration(usage_df, cost_col="lineItem/UnblendedCost"):
+    """Compute service, account, and region concentration + negative-cost check."""
+    if usage_df.empty:
+        raise ValueError("usage_df is empty; cannot compute cost concentration.")
+
+    total_usage = float(usage_df[cost_col].sum())
+    neg_count = int((usage_df[cost_col] < 0).sum())
+    neg_sum = float(usage_df.loc[usage_df[cost_col] < 0, cost_col].sum())
+
+    print(f"Usage total ({cost_col}): {total_usage:,.2f} across {len(usage_df):,} rows")
+    print(f"Negative usage rows: {neg_count:,} (sum: {neg_sum:,.2f})")
+    print("Note: Gross usage is kept separate from credits, refunds, and taxes for auditability.")
+
+    dimensions = [
+        ("Service / Product", ["lineItem/ProductCode", "product_code", "service_name"]),
+        ("Account", ["lineItem/UsageAccountId", "usage_account_id", "account_id"]),
+        ("Region", ["region", "product/region", "availability_zone"]),
+    ]
+
+    for label, candidates in dimensions:
+        col = next((c for c in candidates if c in usage_df.columns), None)
+        if not col:
+            print(f"\n[{label}] Skipped — no matching column found in usage_df.")
+            continue
+
+        grouped = (
+            usage_df.groupby(col, dropna=False)[cost_col]
+            .agg(rows="count", total="sum")
+            .sort_values("total", ascending=False)
+        )
+        grouped["share_pct"] = (grouped["total"] / total_usage * 100) if total_usage else 0.0
+        grouped["cum_share_pct"] = grouped["share_pct"].cumsum()
+
+        print(f"\n[{label}] Top 5 by {cost_col} (column: {col}):")
+        print(grouped.head(5).to_string())
+summarize_cost_concentration(usage_df)
