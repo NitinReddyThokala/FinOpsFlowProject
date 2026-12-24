@@ -66,3 +66,28 @@ def summarize_cost_concentration(usage_df, cost_col="lineItem/UnblendedCost"):
         print(f"\n[{label}] Top 5 by {cost_col} (column: {col}):")
         print(grouped.head(5).to_string())
 summarize_cost_concentration(usage_df)
+def normalize_to_focus_v1(raw_df):
+    """Map raw AWS CUR columns into a minimal FOCUS 1.0-aligned schema."""
+    focus_df = pd.DataFrame({
+        "ProviderName": "AWS",
+        "ChargeCategory": raw_df["lineItem/LineItemType"].map(
+            lambda t: "Usage" if t == "Usage" else ("Adjustment" if t in ("Credit", "Refund") else "Tax")
+        ),
+        "ServiceName": raw_df["lineItem/ProductCode"].fillna("Unknown"),
+        "SubAccountId": raw_df["lineItem/UsageAccountId"].astype(str),
+        "RegionId": raw_df["product/region"].fillna("global"),
+        "EffectiveCost": pd.to_numeric(raw_df["lineItem/UnblendedCost"], errors="coerce").fillna(0.0),
+    })
+
+    raw_total = float(pd.to_numeric(raw_df["lineItem/UnblendedCost"], errors="coerce").sum())
+    focus_total = float(focus_df["EffectiveCost"].sum())
+    delta = raw_total - focus_total
+
+    print("\n--- FOCUS 1.0 Normalization Check ---")
+    print(f"Normalized rows: {len(focus_df):,}")
+    print(f"Raw total:   {raw_total:,.2f} | FOCUS EffectiveCost: {focus_total:,.2f} | Delta: {delta:.6f}")
+    print("\nSpend by FOCUS ChargeCategory:")
+    print(focus_df.groupby("ChargeCategory")["EffectiveCost"].agg(["count", "sum"]).to_string())
+    return focus_df
+
+focus_df = normalize_to_focus_v1(df)
