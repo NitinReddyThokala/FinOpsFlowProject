@@ -91,3 +91,27 @@ def normalize_to_focus_v1(raw_df):
     return focus_df
 
 focus_df = normalize_to_focus_v1(df)
+def export_focus_outputs(focus_df, output_dir="output"):
+    """Save the normalized FOCUS 1.0 dataset and a service-region summary CSV."""
+    import os
+
+    os.makedirs(output_dir, exist_ok=True)
+    focus_path = os.path.join(output_dir, "aws_cur_focus_v1.csv")
+    summary_path = os.path.join(output_dir, "aws_focus_service_region_summary.csv")
+
+    focus_df.to_csv(focus_path, index=False)
+
+    summary = (
+        focus_df.groupby(["ChargeCategory", "ServiceName", "RegionId"], dropna=False)["EffectiveCost"]
+        .agg(rows="count", total_effective_cost="sum")
+        .reset_index()
+        .sort_values("total_effective_cost", ascending=False)
+    )
+    summary.to_csv(summary_path, index=False)
+
+    print("\n--- FOCUS 1.0 Export Complete ---")
+    print(f"Saved full dataset: {focus_path} ({len(focus_df):,} rows)")
+    print(f"Saved summary:      {summary_path} ({len(summary):,} rows)")
+    print(f"Columns exported:   {list(focus_df.columns)}")
+
+export_focus_outputs(focus_df)
