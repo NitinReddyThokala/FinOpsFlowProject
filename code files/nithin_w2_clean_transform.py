@@ -115,3 +115,23 @@ def export_focus_outputs(focus_df, output_dir="output"):
     print(f"Columns exported:   {list(focus_df.columns)}")
 
 export_focus_outputs(focus_df)
+def verify_focus_exports(output_dir="output", expected_total=None):
+    """Read back the exported FOCUS summary CSV and verify totals match."""
+    import os
+
+    summary_path = os.path.join(output_dir, "aws_focus_service_region_summary.csv")
+    summary_df = pd.read_csv(summary_path)
+    exported_total = float(summary_df["total_effective_cost"].sum())
+
+    print("\n--- Exported FOCUS Summary Verification ---")
+    print(f"Summary rows loaded: {len(summary_df):,}")
+    print(f"Exported total cost: {exported_total:,.2f}")
+    if expected_total is not None:
+        print(f"Delta vs raw total:  {exported_total - expected_total:.6f}")
+
+    print("\nTop 5 Service-Region Cost Drivers (Usage):")
+    usage_top = summary_df[summary_df["ChargeCategory"] == "Usage"].head(5)
+    print(usage_top.to_string(index=False))
+
+raw_total_check = float(pd.to_numeric(df["lineItem/UnblendedCost"], errors="coerce").sum())
+verify_focus_exports(expected_total=raw_total_check)
