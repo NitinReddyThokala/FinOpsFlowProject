@@ -1,0 +1,5 @@
+lineItem/LineItemType,Record_Count,Total_Cost,Average_Cost,Cost_Percent
+Usage,97000,712652.56,7.3469,100.08
+Tax,1065,587.6,0.5517,0.08
+Refund,441,-336.3,-0.7626,-0.05
+Credit,1494,-811.51,-0.5432,-0.11

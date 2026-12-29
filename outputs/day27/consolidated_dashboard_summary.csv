@@ -1,0 +1,15 @@
+Metric,Value
+Total CUR Records,100000
+Total AWS Services,10
+Total Usage Accounts,20
+Total Resources,685
+Total AWS Regions,4
+Usage Records,97000
+Non-Usage Records,3000
+Gross Positive Cost,713240.16
+Negative Adjustments,-1147.8
+Net AWS Cost,712092.36
+Highest Cost Service,AmazonEBS
+Highest Cost Region,ap-south-1
+Highest Cost Account,100000000018.0
+Highest Cost Month,2026-10

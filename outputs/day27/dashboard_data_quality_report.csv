@@ -1,0 +1,11 @@
+Check,Count,Status
+Total Dataset Records,100000,REVIEW
+Duplicate Records,0,PASS
+Missing Product Codes,3000,REVIEW
+Missing Usage Accounts,0,PASS
+Missing Resource IDs,3000,REVIEW
+Missing Regions,3000,REVIEW
+Missing Usage Start Dates,0,PASS
+Missing Cost Values,0,PASS
+Negative Cost Records,1935,REVIEW
+Zero Cost Records,0,PASS

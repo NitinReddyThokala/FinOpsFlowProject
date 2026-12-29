@@ -1,0 +1,11 @@
+KPI,Value
+Total Records,100000.0
+Usage Records,97000.0
+Non-Usage Records,3000.0
+Unique AWS Services,10.0
+Unique Usage Accounts,20.0
+Unique Resources,685.0
+Gross Positive Cost,713240.16
+Negative Adjustments,-1147.8
+Net AWS Cost,712092.36
+Zero-Cost Records,0.0

@@ -1,0 +1,6 @@
+product/region,Record_Count,Total_Cost,Unique_Services,Unique_Accounts,Unique_Resources,Cost_Percent
+ap-south-1,24369,199121.77831936,10,20,172,27.96
+eu-west-1,27233,192469.79639942,10,20,200,27.03
+us-west-2,22700,172154.85194369,10,20,159,24.18
+us-east-1,22698,148906.13546232,10,20,154,20.91
+,3000,-560.20278274,0,20,0,-0.08
