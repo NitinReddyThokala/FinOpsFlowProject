@@ -1,0 +1,8 @@
+KPI,Treatment,Value
+Gross Positive Spend,All positive cost records,713240.16
+Negative Adjustments,Report negative costs separately,-1147.8
+Net Unblended Cost,Include positive and negative costs,712092.36
+Usage Cost,Usage line items only,712652.56
+Credit Cost,Credit adjustments separately,-811.51
+Refund Cost,Refund adjustments separately,-336.3
+Tax Cost,Tax line items separately,587.6
