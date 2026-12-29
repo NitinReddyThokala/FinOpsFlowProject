@@ -1,0 +1,42 @@
+lineItem/ResourceId,Total_Cost,Total_Usage,Record_Count,Instance_Type,Region,Service,Cost_Percent,Candidate_Type,Investigation_Reason,product/instanceType,product/region,Usage_Percentile
+distribution-0025,5413.8221033400005,57981951.76717503,254,,ap-south-1,AmazonCloudFront,0.76,High Cost Resource,"Review resource cost, business need and sizing",,,
+distribution-0028,5353.67242312,76276789.30466758,283,,ap-south-1,AmazonCloudFront,0.75,High Cost Resource,"Review resource cost, business need and sizing",,,
+distribution-0014,5083.19173854,72683341.42756009,259,,eu-west-1,AmazonCloudFront,0.71,High Cost Resource,"Review resource cost, business need and sizing",,,
+distribution-0007,5058.52301297,78893781.21639411,267,,us-west-2,AmazonCloudFront,0.71,High Cost Resource,"Review resource cost, business need and sizing",,,
+distribution-0018,5010.2741641699995,72617820.35136384,289,,us-east-1,AmazonCloudFront,0.7,High Cost Resource,"Review resource cost, business need and sizing",,,
+distribution-0016,5000.92905429,82712640.12788776,279,,us-east-1,AmazonCloudFront,0.7,High Cost Resource,"Review resource cost, business need and sizing",,,
+distribution-0022,4983.64500936,60042834.82572417,245,,us-west-2,AmazonCloudFront,0.7,High Cost Resource,"Review resource cost, business need and sizing",,,
+distribution-0012,4972.38201293,55104316.001922034,242,,us-east-1,AmazonCloudFront,0.7,High Cost Resource,"Review resource cost, business need and sizing",,,
+distribution-0013,4970.59363514,72863922.29369748,274,,ap-south-1,AmazonCloudFront,0.7,High Cost Resource,"Review resource cost, business need and sizing",,,
+distribution-0005,4943.87319854,64268486.17794125,267,,us-west-2,AmazonCloudFront,0.69,High Cost Resource,"Review resource cost, business need and sizing",,,
+distribution-0001,4933.59101699,65445974.46561594,242,,ap-south-1,AmazonCloudFront,0.69,High Cost Resource,"Review resource cost, business need and sizing",,,
+distribution-0030,4815.67731628,84126901.64284009,286,,us-west-2,AmazonCloudFront,0.68,High Cost Resource,"Review resource cost, business need and sizing",,,
+distribution-0019,4795.16753408,67896245.12249129,264,,us-east-1,AmazonCloudFront,0.67,High Cost Resource,"Review resource cost, business need and sizing",,,
+distribution-0009,4777.70906347,71287641.8495973,271,,us-east-1,AmazonCloudFront,0.67,High Cost Resource,"Review resource cost, business need and sizing",,,
+distribution-0006,4738.12116521,70345836.48374122,263,,eu-west-1,AmazonCloudFront,0.66,High Cost Resource,"Review resource cost, business need and sizing",,,
+distribution-0008,4545.38759524,85231299.814815,274,,ap-south-1,AmazonCloudFront,0.64,High Cost Resource,"Review resource cost, business need and sizing",,,
+distribution-0017,4451.0399376,73944130.58367391,249,,ap-south-1,AmazonCloudFront,0.62,High Cost Resource,"Review resource cost, business need and sizing",,,
+distribution-0003,4441.08321125,76035317.99942674,273,,us-west-2,AmazonCloudFront,0.62,High Cost Resource,"Review resource cost, business need and sizing",,,
+distribution-0023,4403.19281292,65925261.67158012,239,,us-east-1,AmazonCloudFront,0.62,High Cost Resource,"Review resource cost, business need and sizing",,,
+distribution-0026,4382.72725344,59348817.10779517,238,,us-east-1,AmazonCloudFront,0.61,High Cost Resource,"Review resource cost, business need and sizing",,,
+db-0007,2016.81497809,18068.67558462,173,,,,,Low Usage Resource,Validate utilization using CloudWatch metrics,db.m5.large,us-west-2,8.82
+db-0055,1894.16379411,17155.43250844,164,,,,,Low Usage Resource,Validate utilization using CloudWatch metrics,db.m5.large,eu-west-1,2.94
+db-0005,1873.226851,17780.25661022,162,,,,,Low Usage Resource,Validate utilization using CloudWatch metrics,db.m5.large,ap-south-1,5.88
+db-0027,1828.56182811,17314.77722333,179,,,,,Low Usage Resource,Validate utilization using CloudWatch metrics,db.t3.medium,us-west-2,9.68
+db-0048,1686.00377821,16737.61499937,166,,,,,Low Usage Resource,Validate utilization using CloudWatch metrics,db.t3.medium,eu-west-1,6.45
+db-0031,1547.7440671,15033.9121573,163,,,,,Low Usage Resource,Validate utilization using CloudWatch metrics,db.t3.medium,ap-south-1,3.23
+i-e1f1fda9f2e94a70a,21.66496452,357.26702221,103,,,,,Low Usage Resource,Validate utilization using CloudWatch metrics,m5.large,us-west-2,6.35
+i-03ae6eeeb1d84656a,21.558296809999998,355.58134337,119,,,,,Low Usage Resource,Validate utilization using CloudWatch metrics,m5.xlarge,us-west-2,7.41
+i-18bc2b2c97a64b93a,21.05916829,351.04914641,129,,,,,Low Usage Resource,Validate utilization using CloudWatch metrics,t3.medium,ap-south-1,9.3
+i-0e778333db7c4f128,20.96765483,357.32531121,111,,,,,Low Usage Resource,Validate utilization using CloudWatch metrics,m5.large,us-east-1,7.94
+i-5f6c489a7d834f48b,20.81498056,309.56129667,98,,,,,Low Usage Resource,Validate utilization using CloudWatch metrics,t3.medium,us-east-1,4.65
+i-d67ee9ef8c684869b,20.09037059,370.62776936,104,,,,,Low Usage Resource,Validate utilization using CloudWatch metrics,m5.large,us-east-1,9.52
+i-dcd8550bc5eb4cd6a,20.05073594,353.64296116,97,,,,,Low Usage Resource,Validate utilization using CloudWatch metrics,m5.xlarge,us-east-1,5.56
+i-18a639509ddd48a69,19.62925792,359.03149027,107,,,,,Low Usage Resource,Validate utilization using CloudWatch metrics,m5.xlarge,ap-south-1,9.26
+i-8e580606e0a544d98,19.37707038,335.68254413,98,,,,,Low Usage Resource,Validate utilization using CloudWatch metrics,t3.medium,eu-west-1,6.98
+i-4ff9b16b050344aa8,19.37156509,328.03449112,111,,,,,Low Usage Resource,Validate utilization using CloudWatch metrics,m5.large,eu-west-1,4.76
+i-fb4e929a68744446a,19.28020394,328.99870582,111,,,,,Low Usage Resource,Validate utilization using CloudWatch metrics,m5.xlarge,us-west-2,1.85
+i-bc45b468aaa14af99,18.98532523,334.37356558,95,,,,,Low Usage Resource,Validate utilization using CloudWatch metrics,m5.xlarge,us-east-1,3.7
+i-8891aef73adb4d79b,17.640598999999998,325.01784056,114,,,,,Low Usage Resource,Validate utilization using CloudWatch metrics,m5.large,eu-west-1,3.17
+i-dbeb55cdcfef4b3fb,17.28826297,293.02621121,119,,,,,Low Usage Resource,Validate utilization using CloudWatch metrics,t3.medium,us-east-1,2.33
+i-764ae1628bcb4de89,17.14608093,280.2221913,86,,,,,Low Usage Resource,Validate utilization using CloudWatch metrics,m5.large,eu-west-1,1.59

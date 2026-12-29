@@ -1,0 +1,4 @@
+Scenario,Assumed_Savings_Percent,Potential_Savings,Remaining_Usage_Cost
+Conservative,5,35632.63,677019.93
+Moderate,10,71265.26,641387.3
+Aggressive,15,106897.88,605754.68
