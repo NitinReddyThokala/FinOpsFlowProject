@@ -44,6 +44,26 @@ def compute_spend_share(df, group_col, top_n=10):
     return summary
 
 
+def compute_service_region_hotspots(df, top_n=10):
+    usage_df = df[df["ChargeCategory"] == "Usage"].copy()
+    hotspots = (
+        usage_df.groupby(["ServiceName", "RegionId"], dropna=False)["EffectiveCost"]
+        .agg(rows="count", total_cost="sum")
+        .sort_values("total_cost", ascending=False)
+        .reset_index()
+    )
+    total_usage = hotspots["total_cost"].sum()
+    hotspots["share_pct"] = (hotspots["total_cost"] / total_usage) * 100
+    hotspots["cum_share_pct"] = hotspots["share_pct"].cumsum()
+
+    print(f"\n--- Top {top_n} Service x Region Cost Hotspots ---")
+    print(hotspots.head(top_n).to_string(index=False))
+
+    pareto_count = int((hotspots["cum_share_pct"] <= 80.0).sum()) + 1
+    print(f"\nPareto Insight: {pareto_count} of {len(hotspots)} Service x Region pairs drive 80%+ of usage spend.")
+    return hotspots
+
+
 def main():
     df = load_and_verify_focus()
 
@@ -57,6 +77,7 @@ def main():
     compute_spend_share(usage_df, "ServiceName", top_n=10)
     compute_spend_share(usage_df, "RegionId", top_n=10)
     compute_spend_share(usage_df, "SubAccountId", top_n=10)
+    compute_service_region_hotspots(df, top_n=10)
 
 
 if __name__ == "__main__":
