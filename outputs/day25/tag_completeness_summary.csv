@@ -1,0 +1,7 @@
+Tag_Column,Populated_Records,Missing_Records,Completeness_Percent
+resourceTags/user:Name,97000,3000,97.0
+resourceTags/user:Environment,97000,3000,97.0
+resourceTags/user:Owner,97000,3000,97.0
+resourceTags/user:BusinessUnit,97000,3000,97.0
+resourceTags/user:CostCenter,97000,3000,97.0
+resourceTags/user:Project,97000,3000,97.0

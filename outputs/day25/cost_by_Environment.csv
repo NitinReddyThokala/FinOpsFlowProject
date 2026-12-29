@@ -1,0 +1,6 @@
+resourceTags/user:Environment,Record_Count,Total_Cost
+Staging,23188,191829.39098656
+Development,24687,188652.73143058
+Production,24427,167595.39428469
+Testing,24698,164575.04542295999
+Untagged,3000,-560.20278274

@@ -1,0 +1,9 @@
+KPI,Value
+Total Records,100000.0
+Records With Resource ID,97000.0
+Records Missing Resource ID,3000.0
+Total Resource Tag Columns,6.0
+Fully Untagged Records,3000.0
+Partially or Fully Tagged Records,97000.0
+Fully Untagged Net Cost,-560.2
+Overall Net AWS Cost,712092.36
