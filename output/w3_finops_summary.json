@@ -1,0 +1,18 @@
+{
+  "total_rows": 100000,
+  "usage_rows": 97000,
+  "total_effective_cost": 712092.36,
+  "usage_effective_cost": 712652.56,
+  "expected_baseline": 712092.36,
+  "delta_vs_baseline": -0.000658,
+  "pareto_pairs_for_80pct": 15,
+  "total_service_region_pairs": 40,
+  "top_hotspot": {
+    "ServiceName": "AmazonEBS",
+    "RegionId": "ap-south-1",
+    "total_cost": 61668.72
+  },
+  "anomaly_rows": 6627,
+  "anomaly_total_cost": 179134.52,
+  "top_anomaly_service": "AmazonEC2"
+}
