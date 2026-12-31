@@ -1,3 +1,4 @@
+import json
 import os
 import pandas as pd
 
@@ -5,6 +6,7 @@ EXPECTED_BASELINE = 712092.36
 FOCUS_PATH = os.path.join("output", "aws_cur_focus_v1.csv")
 HOTSPOTS_OUT = os.path.join("output", "aws_focus_service_region_hotspots.csv")
 ANOMALIES_OUT = os.path.join("output", "aws_focus_cost_anomalies.csv")
+SUMMARY_OUT = os.path.join("output", "w3_finops_summary.json")
 
 
 def load_and_verify_focus(path=FOCUS_PATH, expected_total=EXPECTED_BASELINE):
@@ -110,6 +112,42 @@ def detect_cost_anomalies(df, top_n=10, export_path=ANOMALIES_OUT):
     return anomalies
 
 
+def export_executive_summary(df, hotspots, anomalies, export_path=SUMMARY_OUT):
+    usage_df = df[df["ChargeCategory"] == "Usage"]
+    pareto_count = int((hotspots["cum_share_pct"] <= 80.0).sum()) + 1
+    top_hotspot = hotspots.iloc[0].to_dict() if not hotspots.empty else {}
+    top_anomaly_service = (
+        anomalies["ServiceName"].value_counts().idxmax()
+        if not anomalies.empty
+        else None
+    )
+
+    summary = {
+        "total_rows": int(len(df)),
+        "usage_rows": int(len(usage_df)),
+        "total_effective_cost": round(float(df["EffectiveCost"].sum()), 2),
+        "usage_effective_cost": round(float(usage_df["EffectiveCost"].sum()), 2),
+        "expected_baseline": EXPECTED_BASELINE,
+        "delta_vs_baseline": round(float(df["EffectiveCost"].sum() - EXPECTED_BASELINE), 6),
+        "pareto_pairs_for_80pct": pareto_count,
+        "total_service_region_pairs": int(len(hotspots)),
+        "top_hotspot": {
+            "ServiceName": top_hotspot.get("ServiceName"),
+            "RegionId": top_hotspot.get("RegionId"),
+            "total_cost": round(float(top_hotspot.get("total_cost", 0.0)), 2),
+        },
+        "anomaly_rows": int(len(anomalies)),
+        "anomaly_total_cost": round(float(anomalies["EffectiveCost"].sum()), 2) if not anomalies.empty else 0.0,
+        "top_anomaly_service": top_anomaly_service,
+    }
+
+    os.makedirs(os.path.dirname(export_path), exist_ok=True)
+    with open(export_path, "w", encoding="utf-8") as f:
+        json.dump(summary, f, indent=2)
+    print(f"\nExported executive summary to: {export_path}")
+    return summary
+
+
 def main():
     df = load_and_verify_focus()
 
@@ -121,8 +159,9 @@ def main():
     compute_spend_share(usage_df, "ServiceName", top_n=10)
     compute_spend_share(usage_df, "RegionId", top_n=10)
     compute_spend_share(usage_df, "SubAccountId", top_n=10)
-    compute_service_region_hotspots(df, top_n=10)
-    detect_cost_anomalies(df, top_n=10)
+    hotspots = compute_service_region_hotspots(df, top_n=10)
+    anomalies = detect_cost_anomalies(df, top_n=10)
+    export_executive_summary(df, hotspots, anomalies)
 
 
 if __name__ == "__main__":
