@@ -1,21 +1,31 @@
 import json
-import os
+from pathlib import Path
 import pandas as pd
 
 EXPECTED_BASELINE = 712092.36
-FOCUS_PATH = os.path.join("output", "aws_cur_focus_v1.csv")
-HOTSPOTS_OUT = os.path.join("output", "aws_focus_service_region_hotspots.csv")
-ANOMALIES_OUT = os.path.join("output", "aws_focus_cost_anomalies.csv")
-SUMMARY_OUT = os.path.join("output", "w3_finops_summary.json")
+BASE_DIR = Path(__file__).resolve().parent.parent
+INPUT_DIR = BASE_DIR.parent / "output"
+OUTPUT_DIR = BASE_DIR / "output"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+FOCUS_PATH = INPUT_DIR / "aws_cur_focus_v1.csv"
+HOTSPOTS_OUT = OUTPUT_DIR / "aws_focus_service_region_hotspots.csv"
+ANOMALIES_OUT = OUTPUT_DIR / "aws_focus_cost_anomalies.csv"
+SUMMARY_OUT = OUTPUT_DIR / "w3_finops_summary.json"
 
 
 def load_and_verify_focus(path=FOCUS_PATH, expected_total=EXPECTED_BASELINE):
-    if not os.path.exists(path):
-        raise FileNotFoundError(
-            f"Could not find {path}. Run nithin_w2_clean_transform.py first."
-        )
+    source_path = Path(path)
+    if not source_path.exists():
+        fallback_path = OUTPUT_DIR / source_path.name
+        if fallback_path.exists():
+            source_path = fallback_path
+        else:
+            raise FileNotFoundError(
+                f"Could not find {source_path} or {fallback_path}. Run nithin_w2_clean_transform.py first."
+            )
 
-    df = pd.read_csv(path)
+    df = pd.read_csv(source_path)
     df["EffectiveCost"] = pd.to_numeric(df["EffectiveCost"], errors="coerce").fillna(0.0)
 
     total_cost = float(df["EffectiveCost"].sum())
@@ -65,9 +75,10 @@ def compute_service_region_hotspots(df, top_n=10, export_path=HOTSPOTS_OUT):
     pareto_count = int((hotspots["cum_share_pct"] <= 80.0).sum()) + 1
     print(f"\nPareto Insight: {pareto_count} of {len(hotspots)} Service x Region pairs drive 80%+ of usage spend.")
 
-    os.makedirs(os.path.dirname(export_path), exist_ok=True)
-    hotspots.to_csv(export_path, index=False)
-    print(f"Exported hotspots to: {export_path}")
+    out_path = Path(export_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    hotspots.to_csv(out_path, index=False)
+    print(f"Exported hotspots to: {out_path}")
     return hotspots
 
 
@@ -106,9 +117,10 @@ def detect_cost_anomalies(df, top_n=10, export_path=ANOMALIES_OUT):
         .to_string(index=False)
     )
 
-    os.makedirs(os.path.dirname(export_path), exist_ok=True)
-    anomalies.to_csv(export_path, index=False)
-    print(f"Exported anomalies to: {export_path}")
+    out_path = Path(export_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    anomalies.to_csv(out_path, index=False)
+    print(f"Exported anomalies to: {out_path}")
     return anomalies
 
 
@@ -141,10 +153,11 @@ def export_executive_summary(df, hotspots, anomalies, export_path=SUMMARY_OUT):
         "top_anomaly_service": top_anomaly_service,
     }
 
-    os.makedirs(os.path.dirname(export_path), exist_ok=True)
-    with open(export_path, "w", encoding="utf-8") as f:
+    out_path = Path(export_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
-    print(f"\nExported executive summary to: {export_path}")
+    print(f"\nExported executive summary to: {out_path}")
     return summary
 
 
